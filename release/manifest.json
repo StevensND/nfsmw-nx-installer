@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "builds": [
     {
       "edition": "PAL (Spanish)",
@@ -216,10 +216,8 @@
       "disc": {
         "NFS/ZZDATA0.BIN": 369948672
       },
-      "nro": "nfsmw-nx-pal-es.nro",
-      "nro_sha256": "3a310ce6ac85070a85d3bca83ef462c3ea64f8cafd9b2091cfb31682203d55e0",
-      "library_sha256": "a27aea2318740f39c4e7fb31167f52a8c2aa4162ee5acc0962a79abaea41a76a",
-      "library_size": 3000968,
+      "nro": "nfsmw-nx.nro",
+      "nro_sha256": "e54f5097dc421f9ff0f33d953fda2720e85b4743b8dba003765a5482d607c42b",
       "blur_container_sha256": "e80cca037bd4becd8a192daa4583e3a3a9281e06436015746583f30701a296f9"
     },
     {
@@ -437,10 +435,8 @@
       "disc": {
         "NFS/ZZDATA0.BIN": 363659264
       },
-      "nro": "nfsmw-nx-pal-es.nro",
-      "nro_sha256": "3a310ce6ac85070a85d3bca83ef462c3ea64f8cafd9b2091cfb31682203d55e0",
-      "library_sha256": "a27aea2318740f39c4e7fb31167f52a8c2aa4162ee5acc0962a79abaea41a76a",
-      "library_size": 3000968,
+      "nro": "nfsmw-nx.nro",
+      "nro_sha256": "e54f5097dc421f9ff0f33d953fda2720e85b4743b8dba003765a5482d607c42b",
       "blur_container_sha256": "e80cca037bd4becd8a192daa4583e3a3a9281e06436015746583f30701a296f9"
     },
     {
@@ -658,10 +654,8 @@
       "disc": {
         "NFS/ZZDATA0.BIN": 375844864
       },
-      "nro": "nfsmw-nx-pal-de.nro",
-      "nro_sha256": "92424c4865fd9df1483b606b405bac1876785b221907350e8adf4668fe643c31",
-      "library_sha256": "bc5be88c34623760d8ade2852878f967500c818603155055f723d59ae8de4d1f",
-      "library_size": 3000968,
+      "nro": "nfsmw-nx.nro",
+      "nro_sha256": "e54f5097dc421f9ff0f33d953fda2720e85b4743b8dba003765a5482d607c42b",
       "blur_container_sha256": "e80cca037bd4becd8a192daa4583e3a3a9281e06436015746583f30701a296f9"
     },
     {
@@ -879,10 +873,8 @@
       "disc": {
         "NFS/ZZDATA0.BIN": 369948672
       },
-      "nro": "nfsmw-nx-pal-it.nro",
-      "nro_sha256": "94295c118d8f4544ac1eb4a9a1195f8093538b181538bbc59837553870858f11",
-      "library_sha256": "7b6f7cf155fa8bb8f08bbbd990208a1fb12b638aaba1fcc3b530cc1c08b813e9",
-      "library_size": 3000968,
+      "nro": "nfsmw-nx.nro",
+      "nro_sha256": "e54f5097dc421f9ff0f33d953fda2720e85b4743b8dba003765a5482d607c42b",
       "blur_container_sha256": "e80cca037bd4becd8a192daa4583e3a3a9281e06436015746583f30701a296f9"
     },
     {
@@ -1100,10 +1092,8 @@
       "disc": {
         "NFS/ZZDATA0.BIN": 369948672
       },
-      "nro": "nfsmw-nx-pal-fr.nro",
-      "nro_sha256": "3a765964ef3764ecbc0f692d97ace4051a38951b78f62443b90e598cf9311a4d",
-      "library_sha256": "5283c10da5bc1d1d6c38bc3f88da0314bc0df34b0ac28893776c907d90c2c6b8",
-      "library_size": 2985992,
+      "nro": "nfsmw-nx.nro",
+      "nro_sha256": "e54f5097dc421f9ff0f33d953fda2720e85b4743b8dba003765a5482d607c42b",
       "blur_container_sha256": "e80cca037bd4becd8a192daa4583e3a3a9281e06436015746583f30701a296f9"
     },
     {
@@ -1321,10 +1311,8 @@
       "disc": {
         "NFS/ZZDATA0.BIN": 381569024
       },
-      "nro": "nfsmw-nx-usa.nro",
-      "nro_sha256": "dc0c1d579d53e0b77f74e79bafaafabd7845d3e387f0299d98edf3786c85898b",
-      "library_sha256": "98be11483f9169432b4c97ea34f46b2fc1ee0528a4ff41f08c6cfe7ca013caf0",
-      "library_size": 3010284,
+      "nro": "nfsmw-nx.nro",
+      "nro_sha256": "e54f5097dc421f9ff0f33d953fda2720e85b4743b8dba003765a5482d607c42b",
       "blur_container_sha256": "e80cca037bd4becd8a192daa4583e3a3a9281e06436015746583f30701a296f9"
     },
     {
@@ -1542,10 +1530,8 @@
       "disc": {
         "NFS/ZZDATA0.BIN": 381569024
       },
-      "nro": "nfsmw-nx-pal-en.nro",
-      "nro_sha256": "f82b128aef9d5431d74a6f28fce173a42141c4f6469ffef60ec24deebbb6ac51",
-      "library_sha256": "030378f052ea40404f1a1b82b098808f3b842b54d5022309357d6c6acc48643b",
-      "library_size": 3014936,
+      "nro": "nfsmw-nx.nro",
+      "nro_sha256": "e54f5097dc421f9ff0f33d953fda2720e85b4743b8dba003765a5482d607c42b",
       "blur_container_sha256": "e80cca037bd4becd8a192daa4583e3a3a9281e06436015746583f30701a296f9"
     },
     {
@@ -1763,10 +1749,8 @@
       "disc": {
         "NFS/ZZDATA0.BIN": 387301706
       },
-      "nro": "nfsmw-nx-pal-en.nro",
-      "nro_sha256": "f82b128aef9d5431d74a6f28fce173a42141c4f6469ffef60ec24deebbb6ac51",
-      "library_sha256": "030378f052ea40404f1a1b82b098808f3b842b54d5022309357d6c6acc48643b",
-      "library_size": 3014936,
+      "nro": "nfsmw-nx.nro",
+      "nro_sha256": "e54f5097dc421f9ff0f33d953fda2720e85b4743b8dba003765a5482d607c42b",
       "blur_container_sha256": "e80cca037bd4becd8a192daa4583e3a3a9281e06436015746583f30701a296f9"
     },
     {
@@ -1987,10 +1971,8 @@
       "disc": {
         "NFS/ZZDATA0.BIN": 381569024
       },
-      "nro": "nfsmw-nx-pal-pl.nro",
-      "nro_sha256": "4cf4bc0e83b0495021d4b7440c193270fe7e79c90c581f612c4598e39dffbdf1",
-      "library_sha256": "030378f052ea40404f1a1b82b098808f3b842b54d5022309357d6c6acc48643b",
-      "library_size": 3014936,
+      "nro": "nfsmw-nx.nro",
+      "nro_sha256": "e54f5097dc421f9ff0f33d953fda2720e85b4743b8dba003765a5482d607c42b",
       "blur_container_sha256": "e80cca037bd4becd8a192daa4583e3a3a9281e06436015746583f30701a296f9"
     },
     {
@@ -2208,10 +2190,8 @@
       "disc": {
         "NFS/ZZDATA0.BIN": 355878912
       },
-      "nro": "nfsmw-nx-jpn.nro",
-      "nro_sha256": "54280b41288671e238d904c889c4ff93653018916217712abfd08909923c8ca3",
-      "library_sha256": "07734624578e71ca62ae48692bc0a4e522373c73a79578a1c9530d3d4057c0ff",
-      "library_size": 2883744,
+      "nro": "nfsmw-nx.nro",
+      "nro_sha256": "e54f5097dc421f9ff0f33d953fda2720e85b4743b8dba003765a5482d607c42b",
       "blur_container_sha256": "9fff34a4ef2514a3d3e512f5f2342061090274af965bc0215e708e2e5736fc8f"
     },
     {
@@ -2430,10 +2410,8 @@
       "disc": {
         "NFS/ZZDATA0.BIN": 385439744
       },
-      "nro": "nfsmw-nx-kor.nro",
-      "nro_sha256": "d39d5a026b7215b7d4c71a8efd82d81456d5277c8011bdf89bc355de34944f49",
-      "library_sha256": "ace7f3ee30bec39c4af18eae740da1965164309876f648adc1edfccdf2906049",
-      "library_size": 2883744,
+      "nro": "nfsmw-nx.nro",
+      "nro_sha256": "e54f5097dc421f9ff0f33d953fda2720e85b4743b8dba003765a5482d607c42b",
       "blur_container_sha256": "9fff34a4ef2514a3d3e512f5f2342061090274af965bc0215e708e2e5736fc8f"
     },
     {
@@ -2652,10 +2630,8 @@
       "disc": {
         "NFS/ZZDATA0.BIN": 384745472
       },
-      "nro": "nfsmw-nx-cht.nro",
-      "nro_sha256": "01cead851addfc9e894b420209d99fe0639019e17577305c39a79eb0e910d0f6",
-      "library_sha256": "710c68a348e6e063553251dcc1db2eefc9949cdcea265999f155752d6465a564",
-      "library_size": 2888088,
+      "nro": "nfsmw-nx.nro",
+      "nro_sha256": "e54f5097dc421f9ff0f33d953fda2720e85b4743b8dba003765a5482d607c42b",
       "blur_container_sha256": "e80cca037bd4becd8a192daa4583e3a3a9281e06436015746583f30701a296f9"
     }
   ]
