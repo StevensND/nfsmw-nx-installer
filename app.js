@@ -1,5 +1,6 @@
 import { listIsoFiles } from './lib/iso.js';
 import { identifyGame, lzxStep, programPath } from './lib/installer.js';
+import { render as renderMusic, startMusic } from './music.js';
 import { describeLanguage, FLAGS } from './lib/flags.js';
 import { LANGUAGES, editionName, formatSize, getLanguage, languageName, preferredLanguage, setLanguage, t } from './lib/i18n.js';
 
@@ -17,6 +18,68 @@ const reportBox = document.getElementById('reportBox');
 const reportIntro = document.getElementById('reportIntro');
 const report = document.getElementById('report');
 const languages = document.getElementById('languages');
+const menu = document.getElementById('menu');
+const menuButton = document.getElementById('menuButton');
+const menuClose = document.getElementById('menuClose');
+const menuBackdrop = document.getElementById('menuBackdrop');
+
+// The side menu: the three-line button opens it; the cross, the dark backdrop, Escape or choosing a link close it.
+function setMenuOpen(open) {
+  document.body.classList.toggle('menu-open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+  if (open) {
+    menuClose.focus();
+  } else if (menu.contains(document.activeElement)) {
+    menuButton.focus();
+  }
+}
+menuButton.addEventListener('click', () => setMenuOpen(true));
+menuClose.addEventListener('click', () => setMenuOpen(false));
+menuBackdrop.addEventListener('click', () => setMenuOpen(false));
+menu.addEventListener('click', (event) => {
+  if (event.target.closest('a')) setMenuOpen(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && document.body.classList.contains('menu-open')) setMenuOpen(false);
+});
+// The button sits at the left edge of the steps, not of the window (on narrow screens, 12px from the edge).
+const main = document.querySelector('main');
+function placeMenuButton() {
+  menuButton.style.left = Math.max(12, Math.round(main.getBoundingClientRect().left + 16)) + 'px';
+}
+window.addEventListener('resize', placeMenuButton);
+window.addEventListener('load', placeMenuButton);
+// the column settles after the fonts, the language bar and the texts arrive: follow it as it changes size
+new ResizeObserver(placeMenuButton).observe(main);
+placeMenuButton();
+
+// The menu's pages take the place of the three steps; a step's address (#step1) brings them back. The steps only hide,
+// so a package being made goes on.
+startMusic();
+const steps = ['step1', 'step2', 'step3'].map((id) => document.getElementById(id));
+const pages = [...document.querySelectorAll('main > section.page')];
+function showPage() {
+  const hash = location.hash;
+  const page = pages.find((p) => hash === `#${p.id}`);
+  if (!page && hash !== '' && !hash.startsWith('#step')) return;
+  for (const p of pages) p.hidden = p !== page;
+  for (const step of steps) step.hidden = Boolean(page);
+  const current = page ? `#${page.id}` : '#step1';
+  for (const a of menu.querySelectorAll('a')) {
+    if (a.getAttribute('href') === current) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', () => {
+  showPage();
+  fitToWindow();
+});
+for (const button of document.querySelectorAll('.back-to-steps')) {
+  button.addEventListener('click', () => { location.hash = '#step1'; });
+}
+showPage();
+
 const manifest = fetch('./release/manifest.json').then((r) => r.json());
 const LANGUAGE_KEY = 'nfsmw-nx.language';
 let source = null;
@@ -37,6 +100,10 @@ function setZoom(value) {
 }
 
 function fitToWindow() {
+  // a page of the menu keeps the steps' size and scrolls when it is longer, so the width does not jump between them
+  if (pages.some((p) => !p.hidden)) {
+    return;
+  }
   if (window.innerWidth < 700) {
     if (zoom !== 1) {
       setZoom(1);
@@ -154,6 +221,10 @@ function applyLanguage(code) {
     el.innerHTML = t(el.dataset.i18nHtml);
   }
   languages.setAttribute('aria-label', t('languageBar'));
+  menuButton.setAttribute('aria-label', t('menuOpen'));
+  menuClose.setAttribute('aria-label', t('menuClose'));
+  menu.setAttribute('aria-label', t('menuTitle'));
+  renderMusic();
   for (const button of languages.querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.dataset.lang === getLanguage()));
   }
