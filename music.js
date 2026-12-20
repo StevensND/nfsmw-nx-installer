@@ -18,7 +18,8 @@ let namesText = '';      // the folder's canciones.ini
 let names = new Map();
 let fingerprint = '';    // the QR code's
 let busy = false;
-let message = null;      // { key, values, bad }
+let message = null;      // { key, values, bad, code }
+let askLink = false;     // MEGA refused to make the folder's link: the player makes it on mega.nz and pastes it
 
 // The QR code opens #music=K7Q4ZM.<fingerprint>: read once, then the address is plain #music.
 const opened = /^#music=([A-Za-z0-9]{6})(?:\.([\w-]{11}))?$/.exec(location.hash);
@@ -48,7 +49,7 @@ export function startMusic() {
   if (localStorage.getItem(SESSION)) run(resume);
 }
 
-function say(key, values = {}, bad = false) { message = key && { key, values, bad }; render(); }
+function say(key, values = {}, bad = false, code = '') { message = key && { key, values, bad, code }; render(); }
 
 async function run(action) {
   if (busy) return;
@@ -58,7 +59,8 @@ async function run(action) {
     await action();
   } catch (error) {
     console.error(error);
-    say(reason(error), {}, true);
+    const key = reason(error);
+    say(key, {}, true, ['musicFailed', 'musicShareFailed'].includes(key) ? cause(error) : '');
   } finally {
     busy = false;
     render();
@@ -78,7 +80,14 @@ function reason(error) {
   if (error?.known) return error.known;
   return 'musicFailed';
 }
-const known = (key) => Object.assign(new Error(key), { known: key });
+const known = (key, from) => Object.assign(new Error(key), { known: key, from });
+
+// What went wrong, shown after the message, so that a picture of the page tells it: "MEGA -3", "TypeError"...
+function cause(error) {
+  const e = error?.from || error;
+  const number = /\((-\d+)\)/.exec(e?.message || '')?.[1];
+  return number ? `MEGA ${number}` : e?.known ? '' : e?.name || '';
+}
 
 // ---- MEGA
 const mega = () => import('./vendor/megajs/megajs.mjs');
@@ -216,6 +225,7 @@ async function afterOpen() {
 async function signOut() {
   const old = storage;
   storage = folder = null;
+  askLink = false;
   localStorage.removeItem(SESSION);
   say('musicSignedOut');
   if (old) await inTime(old.close(), 10000).catch(() => {});
@@ -236,13 +246,39 @@ async function send(url) {
 
 async function link() {
   say('musicSending');
-  await send(await shareLink());
+  let url;
+  try {
+    url = await shareLink();
+  } catch (error) {
+    if (!folder.shared) delete storage.shareKeys[folder.nodeId];  // a key MEGA did not take: no song may go under it
+    if (reason(error) !== 'musicFailed') throw error;
+    askLink = true;
+    throw known('musicShareFailed', error);
+  }
+  askLink = false;
+  await send(url);
+}
+
+// The same session with the account read again: the link made on mega.nz and its key.
+async function reopen() {
+  const { Storage } = await mega();
+  const { key, sid, user, name } = storage.toJSON();
+  const fresh = keepPoint(Storage.fromJSON({ key, sid, user, name, options: { keepalive: false } }));
+  await inTime(fresh.reload(true));
+  await inTime(catchUp(fresh));
+  storage = fresh;
+  await openFolder();
 }
 
 async function linkPasted() {
   const url = folderLink($('musicPaste').value);
   if (!url) { say('musicBadLink', {}, true); return; }
   await send(url);
+  if (!folder || !askLink || message?.bad) return;
+  askLink = false;
+  $('musicPaste').value = '';
+  render();
+  await reopen().catch((error) => console.warn(error));
 }
 
 // ---- The songs
@@ -278,10 +314,12 @@ export function render() {
   const open = !!folder;
   $('musicLogin').hidden = open;
   $('musicOpen').hidden = !open;
-  $('musicPasteBox').hidden = open;
+  $('musicPasteBox').hidden = open && !askLink;
+  $('musicPasteBox').classList.toggle('asked', open && askLink);
+  if (open && askLink) $('musicPasteBox').open = true;
   const status = $('musicStatus');
   status.hidden = !message;
-  status.textContent = message ? t(message.key, message.values) : '';
+  status.textContent = message ? t(message.key, message.values) + (message.code ? ` (${message.code})` : '') : '';
   status.classList.toggle('bad', !!message?.bad);
   for (const b of document.querySelectorAll('#music button, #music input')) b.disabled = busy && !b.classList.contains('back-to-steps');
   if (!open) return;
