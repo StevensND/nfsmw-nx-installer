@@ -20,7 +20,9 @@ computer.
 4. Finds the shader containers in the disc files and makes `deko3d_glsl.bin` from them: the Xbox 360 microcode to HLSL
    (XenosRecomp), to SPIR-V (DXC), to the GLSL the console compiles (SPIRV-Cross and the Python tools of `py/`, run in
    Pyodide). The program has no shaders of the game inside.
-5. Streams the zip to disk through the service worker, so a package of several GB never has to fit in memory.
+5. Compiles that GLSL for the Switch into `deko3d_shaders.bin`, with the console's own shader compiler (uam), so the game
+   does not stop to compile each shader the first time it is drawn. `release/variants.txt` lists which variants.
+6. Streams the zip to disk through the service worker, so a package of several GB never has to fit in memory.
 
 The page and the downloaded program are cached by the service worker: after the first visit it also works without a
 connection.
@@ -35,8 +37,9 @@ connection.
 | `lib/` | ISO and XEX readers, shader container scanner, shader translation, MEGA link, zip writer |
 | `music.js`, `music.json` | The page that links a MEGA folder with the console (opened by the QR code of the game's menu) |
 | `glsl_worker.js`, `py/` | The shader translation in parallel, and its Python tools |
+| `uam_worker.js`, `lib/variants.js` | The shaders compiled for the Switch, in parallel |
 | `vendor/` | Pyodide, NumPy and megajs |
-| `wasm/` | WebAssembly builds of the shader translators, DXC, SPIRV-Cross and the LZX decoder; `wasm/src` has the sources of the new ones |
+| `wasm/` | WebAssembly builds of the shader translators, DXC, SPIRV-Cross, uam and the LZX decoder; `wasm/src` has the sources of the new ones |
 | `release/` | The list of builds, the configuration file that goes into the zip, and the licenses of the NRO |
 | `test/` | Node scripts that run the same code as the page |
 

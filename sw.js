@@ -47,6 +47,7 @@ const PAGE_FILES = [
   'wasm/pack.mjs',
   'wasm/pack.wasm',
   'glsl_worker.js',
+  'uam_worker.js',
   'lib/chain.js',
   'lib/game_shaders.js',
   'lib/shader_aliases.js',
@@ -54,6 +55,8 @@ const PAGE_FILES = [
   'lib/glsl_package.js',
   'lib/pool.js',
   'lib/py.js',
+  'lib/uam.js',
+  'lib/variants.js',
   'py/deko3d_glsl.py',
   'py/deko3d_glsl_opt.py',
   'py/early_alpha.py',
@@ -78,8 +81,11 @@ const PAGE_FILES = [
   'wasm/renut_hlsl.wasm',
   'wasm/spirv_cross.mjs',
   'wasm/spirv_cross.wasm',
+  'wasm/uam.mjs',
+  'wasm/uam.wasm',
   'release/manifest.json',
   'release/nfsmw.toml',
+  'release/variants.txt',
 ];
 // How long a page file waits for the network before the kept copy is used (the network still refreshes it).
 const NETWORK_WAIT = 4000;
