@@ -28,8 +28,17 @@
         url(background.webp) 62% center / cover no-repeat, var(--bg); }
     /* the blocks (title, the steps, credits) spread over the height of the window, up to 1080px: whatever the
        content does not need goes between them, and a message or the log takes it back instead of scrolling */
-    main { width: 100%; max-width: 960px; min-height: min(100vh, 1080px); margin: 0 auto; padding: var(--edge) 16px;
+    main { width: 100%; max-width: 1400px; min-height: min(100vh, 1080px); margin: 0 auto; padding: var(--edge) 16px;
       display: flex; flex-direction: column; justify-content: space-between; gap: var(--gap); }
+    main > section { width: 100%; max-width: 960px; margin-inline: auto; }
+    /* the steps: in two columns on a computer, so the text does not have to be small to be seen at once */
+    .steps, .column { display: grid; gap: calc(var(--gap) * 1.4); align-content: start; }
+    .steps { width: 100%; max-width: 960px; margin: 0 auto; }
+    .column, .column > section { min-width: 0; }
+    @media (min-width: 1100px) {
+      .steps { grid-template-columns: 1fr 1fr; max-width: none; }
+      main { font-size: clamp(16px, 1.85vh, 19px); }
+    }
     /* an empty last block: it takes its share of the free space under the credits, so the artwork shows below them */
     main::after { content: ""; }
     /* the title in Most Wasted (Magique Fonts, free for personal and commercial use; licence in fonts/), the graffiti of
@@ -247,6 +256,8 @@
       Everything runs in <strong>this browser</strong>.</p>
   </header>
 
+  <div class="steps" id="steps">
+  <div class="column">
   <section id="step1">
     <h2 data-i18n="step1">1. Choose your format</h2>
     <label class="button" for="iso" data-i18n="formatIso">Disc image (.iso)</label>
@@ -284,6 +295,8 @@
     <div id="log"></div>
   </section>
 
+  </div>
+  <div class="column">
   <section id="step3">
     <h2 data-i18n="step3">3. Copy it to the Switch</h2>
     <ol>
@@ -306,6 +319,9 @@
       <li data-i18n-html="lsfgTurnOn"></li>
     </ol>
   </section>
+
+  </div>
+  </div>
 
   <!-- the menu's pages: each takes the place of the steps (lib/pages.js has their texts) -->
   <section id="howto" class="page" hidden>

@@ -66,6 +66,7 @@ function showPage() {
   if (!page && hash !== '' && !hash.startsWith('#step')) return;
   for (const p of pages) p.hidden = p !== page;
   for (const step of steps) step.hidden = Boolean(page);
+  document.getElementById('steps').hidden = Boolean(page);
   const current = page ? `#${page.id}` : '#step1';
   for (const a of menu.querySelectorAll('a')) {
     if (a.getAttribute('href') === current) a.setAttribute('aria-current', 'page');
@@ -110,7 +111,7 @@ function fitToWindow() {
     if (pass && bottom <= window.innerHeight) {
       break;
     }
-    zoom = Math.max(0.76, Math.min(1, (zoom * (window.innerHeight - 12)) / bottom));
+    zoom = Math.max(0.94, Math.min(1, (zoom * (window.innerHeight - 12)) / bottom));
     blocks.style.zoom = String(zoom);
   }
   blocks.style.minHeight = '';
