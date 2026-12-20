@@ -220,6 +220,9 @@ function applyLanguage(code) {
   for (const el of document.querySelectorAll('[data-i18n-html]')) {
     el.innerHTML = t(el.dataset.i18nHtml);
   }
+  const title = document.querySelector('[data-i18n-html="siteTitle"]').cloneNode(true);
+  for (const el of title.querySelectorAll('[aria-label]')) el.textContent = el.getAttribute('aria-label');
+  document.title = title.textContent;
   languages.setAttribute('aria-label', t('languageBar'));
   menuButton.setAttribute('aria-label', t('menuOpen'));
   menuClose.setAttribute('aria-label', t('menuClose'));
