@@ -226,7 +226,9 @@ dllInput.addEventListener('change', async () => {
   } catch (error) {
     view = error.message === 'notDll'
       ? { key: 'lsfgNotDll', kind: 'bad', name: file.name }
-      : { key: 'lsfgFailed', kind: 'bad', name: file.name, message: error.message };
+      : /^lossless_version|shader_set_unknown/.test(error.message)
+        ? { key: 'lsfgVersion', kind: 'bad', name: file.name }
+        : { key: 'lsfgFailed', kind: 'bad', name: file.name, message: error.message };
   }
   // the same file can be chosen again
   dllInput.value = '';
