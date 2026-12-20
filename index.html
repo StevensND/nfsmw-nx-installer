@@ -26,7 +26,7 @@
     body::before { content: ""; position: fixed; inset: 0; z-index: -1;
       background: linear-gradient(180deg, rgba(8, 11, 15, .45) 0%, rgba(8, 11, 15, .70) 45%, rgba(8, 11, 15, .88) 100%),
         url(background.webp) 62% center / cover no-repeat, var(--bg); }
-    /* the blocks (title, the three steps, credits) spread over the height of the window, up to 1080px: whatever the
+    /* the blocks (title, the steps, credits) spread over the height of the window, up to 1080px: whatever the
        content does not need goes between them, and a message or the log takes it back instead of scrolling */
     main { width: 100%; max-width: 960px; min-height: min(100vh, 1080px); margin: 0 auto; padding: var(--edge) 16px;
       display: flex; flex-direction: column; justify-content: space-between; gap: var(--gap); }
@@ -75,6 +75,13 @@
       background: var(--inset); border: 1px solid var(--line); border-radius: 10px; }
     .chosen { color: var(--muted); margin-top: calc(var(--pad) * .35); word-break: break-all; }
     /* step 2: when to use each button, each sentence with its button under it */
+    #step1 .hint, #step4 .hint { font-size: 1em; }
+    #step4 .hint { color: var(--text); margin: 0 0 calc(var(--pad) * .5); }
+    #step4 .button.off { opacity: .5; pointer-events: none; }
+    #lsfgState { word-break: normal; }
+    #lsfgState:empty { display: none; }
+    #lsfgState.good { color: #7fd48a; }
+    #lsfgState.bad { color: #ff9a8a; }
     .choices { display: grid; justify-items: start; row-gap: calc(var(--pad) * .4); }
     .choices button { margin: 0; }
     .choices button + .flow { margin-top: calc(var(--pad) * .7); }
@@ -113,7 +120,7 @@
     .languages button:focus-visible { outline: 2px solid #8a91a3; outline-offset: 2px; }
     .languages svg { display: block; width: 30px; height: 20px; border-radius: 3px; box-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
     /* the link to the source code, between the steps and the icons: nearer the steps, apart from the icons */
-    .source { margin: calc(var(--gap) * -.75) 0 calc(var(--gap) * 2.2); text-align: center; font-size: 1.1em; font-weight: 800; font-style: italic;
+    .source { margin: calc(var(--gap) * -.6) 0 calc(var(--gap) * .6); text-align: center; font-size: 1.1em; font-weight: 800; font-style: italic;
       text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
     /* the same blue as the links in the text (Sphaira), without the underline until the pointer is over it */
     .source a { text-decoration: none; }
@@ -286,7 +293,15 @@
     </ol>
   </section>
 
-  <!-- the menu's pages: each takes the place of the three steps (lib/pages.js has their texts) -->
+  <section id="step4">
+    <h2 data-i18n="step4">4. OPTIONAL: Create the frame generation package</h2>
+    <p class="hint" data-i18n-html="lsfgHelp"></p>
+    <label class="button" for="dll" id="lsfgChoose" data-i18n="lsfgChoose">Choose Lossless.dll</label>
+    <input id="dll" type="file" accept=".dll">
+    <div class="chosen" id="lsfgState" role="status"></div>
+  </section>
+
+  <!-- the menu's pages: each takes the place of the steps (lib/pages.js has their texts) -->
   <section id="howto" class="page" hidden>
     <h2 data-i18n="navHowto"></h2>
     <div class="page-text" data-i18n-html="pageHowto"></div>

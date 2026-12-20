@@ -16,6 +16,7 @@
 | [megajs](https://github.com/qgustavor/mega) 1.3.10 by Gustavo Rodrigues and contributors, unmodified | `vendor/megajs/` | MIT (`vendor/megajs/LICENSE`) |
 | [NumPy](https://numpy.org) 2.0.2, as built by Pyodide | `vendor/pyodide/numpy-*.whl` | BSD-3-Clause |
 | Runtime of [Emscripten](https://emscripten.org) | `wasm/*.mjs`, `wasm/*.wasm` | MIT |
+| LSFG shader preparer of [blacklight_reswitch](https://github.com/lemasterxar5/blacklight_reswitch) and [celosia-nx](https://github.com/lemasterxar5/celosia-nx) by lemasterxar5, as in renut_nx_ultimate_installer (only comments changed): [lsfg-deko3d](https://github.com/PalindromicBreadLoaf), SPIRV-Cross and devkitPro [uam](https://github.com/devkitPro/uam) 1.1.0. It reads the player's own `Lossless.dll` in the browser; that file and its shaders are not in this repository | `lib/lsfg.js`, `wasm/lsfgprep-bundle.js` | GPL-3.0 (lsfg-deko3d: GPL-3.0-or-later; SPIRV-Cross: Apache-2.0; uam: zlib; Mesa: MIT) |
 | Most Wasted font by Magique Fonts (Koczman Balint) | `fonts/MostWasted.ttf` | Free for personal and commercial use, not for sale (`fonts/MostWasted-LICENSE.txt`) |
 
 libmspack is covered by the GNU Lesser General Public License 2.1. `wasm/lzx.wasm` is built from the unmodified
