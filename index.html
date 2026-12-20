@@ -78,7 +78,13 @@
     #step1 .hint, #step4 .hint { font-size: 1em; }
     #step4 .hint { color: var(--text); margin: 0 0 calc(var(--pad) * .5); }
     #step4 .button.off { opacity: .5; pointer-events: none; }
-    #step4 ol { margin-top: calc(var(--pad) * .5); }
+    /* where the frame generation package goes: larger, what to do in bold and the details under it */
+    #step4 ol { margin-top: calc(var(--pad) * .7); padding: calc(var(--pad) * .8) var(--pad) calc(var(--pad) * .8) 2.4em;
+      font-size: 1.1em; line-height: 1.6; color: #fff; background: var(--inset); border: 1px solid var(--line); border-radius: 10px; }
+    #step4 li + li { margin-top: calc(var(--pad) * .7); }
+    #step4 li::marker { font-weight: 800; }
+    #step4 li span { display: block; }
+    #step4 li .path { margin-top: 5px; overflow-wrap: anywhere; }
     #lsfgState { word-break: normal; }
     #lsfgState:empty { display: none; }
     #lsfgState.good { color: #7fd48a; }
