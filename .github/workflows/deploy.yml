@@ -44,7 +44,7 @@ jobs:
       - name: Assemble the site
         run: |
           mkdir _site
-          cp -r index.html app.js music.js music.json worker.js glsl_worker.js sw.js background.webp icons shader_common.h fonts lib py vendor wasm release _site/
+          cp -r index.html app.js music.js music.json worker.js glsl_worker.js sw.js background.webp icons shader_common.h fonts lib py vendor wasm release uam_worker.js _site/
 
       - uses: actions/configure-pages@v5
 
