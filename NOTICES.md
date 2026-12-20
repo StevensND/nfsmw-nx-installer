@@ -8,10 +8,11 @@
 | [fmt](https://github.com/fmtlib/fmt) | `wasm/hlsl.*` | MIT |
 | [xxHash](https://github.com/Cyan4973/xxHash) by Yann Collet | `wasm/hlsl.*`, `wasm/pack.*` | BSD-2-Clause |
 | Shader library code of [NFSMW-NX](https://github.com/StevensND/nfsmw-nx) | `wasm/pack.*` | GPL-3.0 |
-| [renut_nx_ultimate_installer](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_installer) by ChanseyIsTheBest: the shader chain, with the changes of NFSMW-NX | `lib/chain.js`, `lib/glsl_job.js`, `lib/glsl_package.js`, `lib/game_shaders.js`, `lib/pool.js`, `lib/py.js`, `glsl_worker.js`, `wasm/src/` | GPL-3.0 |
+| [renut_nx_ultimate_installer](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_installer) by ChanseyIsTheBest: the shader chain, with the changes of NFSMW-NX | `lib/chain.js`, `lib/glsl_job.js`, `lib/glsl_package.js`, `lib/game_shaders.js`, `lib/pool.js`, `lib/py.js`, `lib/uam.js`, `lib/variants.js`, `glsl_worker.js`, `uam_worker.js`, `wasm/src/` | GPL-3.0 |
 | Shader tools of [Renut NX Ultimate Base](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base) by ChanseyIsTheBest, with the changes of NFSMW-NX | `py/` | GPL-3.0 (`py/shader_common.h`: MIT, from XenosRecomp) |
 | [XenosRecomp](https://github.com/hedge-dev/XenosRecomp) as changed by reNut, Renut NX Ultimate Base and NFSMW-NX, with fmt and xxHash | `wasm/renut_hlsl.*` | MIT (fmt: MIT; xxHash: BSD-2-Clause) |
 | [SPIRV-Cross](https://github.com/KhronosGroup/SPIRV-Cross) by The Khronos Group and contributors, unmodified | `wasm/spirv_cross.*` | Apache-2.0 |
+| [uam](https://github.com/devkitPro/uam) 1.1.0 by fincs (with Mesa's GLSL compiler and nouveau's code generator), with the changes of Renut NX Ultimate Base, as in NFSMW-NX | `wasm/uam.*` | zlib; Mesa: MIT |
 | [Pyodide](https://github.com/pyodide/pyodide) 0.27.7 (CPython 3.12 and its standard library) | `vendor/pyodide/` | MPL-2.0 (CPython: PSF-2.0) |
 | [megajs](https://github.com/qgustavor/mega) 1.3.10 by Gustavo Rodrigues and contributors, unmodified | `vendor/megajs/` | MIT (`vendor/megajs/LICENSE`) |
 | [NumPy](https://numpy.org) 2.0.2, as built by Pyodide | `vendor/pyodide/numpy-*.whl` | BSD-3-Clause |

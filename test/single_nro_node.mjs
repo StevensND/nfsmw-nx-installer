@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import createLzxModule from '../wasm/lzx.mjs';
 import { createPackage, identifyGame, lzxStep } from '../lib/installer.js';
-import { makeTools } from './node_tools.mjs';
+import { makeCompiler, makeTools } from './node_tools.mjs';
 
 const [game, output] = process.argv.slice(2);
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
@@ -28,14 +28,15 @@ const lzx = await createLzxModule({ print: () => {}, printErr: () => {} });
 const { build } = await identifyGame(files, manifest, { decompressLzx: lzxStep(lzx) });
 if (!build) throw new Error('this game has no build in the list');
 const release = { manifest, nro: new Uint8Array(fs.readFileSync(path.join(root, 'release', build.nro))),
-  toml: new Uint8Array(fs.readFileSync(path.join(root, 'release/nfsmw.toml'))) };
+  toml: new Uint8Array(fs.readFileSync(path.join(root, 'release/nfsmw.toml'))),
+  variants: fs.readFileSync(path.join(root, 'release/variants.txt'), 'utf8') };
 for (const update of [true, false]) {
   let bytes = 0, announced = 0;
   const copied = [];
   const out = update ? fs.openSync(output, 'w') : null;
   const sink = { write: async (b) => { bytes += b.length; if (out !== null) fs.writeSync(out, b); }, close: async () => {} };
   const start = Date.now();
-  const result = await createPackage(files, release, { lzx, shaderTools: () => makeTools() }, sink, (t) => copied.push(t), () => {}, (s) => (announced = s), { update });
+  const result = await createPackage(files, release, { lzx, shaderTools: () => makeTools(), switchCompiler: () => makeCompiler() }, sink, (t) => copied.push(t), () => {}, (s) => (announced = s), { update });
   if (out !== null) fs.closeSync(out);
   console.log(update ? 'update' : 'whole', build.edition, bytes, bytes === announced ? 'size ok' : `WRONG, announced ${announced}`,
     `PAD lines: ${copied.filter((l) => /pad[ab]\d/i.test(l)).length}, lines: ${copied.length}, shaders: ${result.shaders}, ${Math.round((Date.now() - start) / 1000)} s`);

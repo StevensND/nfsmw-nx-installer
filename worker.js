@@ -7,7 +7,7 @@ import createRenutHlslModule from './wasm/renut_hlsl.mjs';
 import { listIsoFiles } from './lib/iso.js';
 import { createPackage, createReport, identifyGame, lzxStep, programPath } from './lib/installer.js';
 import { editionName, setLanguage, t } from './lib/i18n.js';
-import { glslMaker, workerPool } from './lib/pool.js';
+import { glslMaker, uamCompile, workerPool } from './lib/pool.js';
 
 const log = (text) => postMessage({ type: 'log', text });
 const progress = (fraction) => postMessage({ type: 'progress', fraction });
@@ -83,31 +83,48 @@ async function shaderModules(lzx = null) {
   };
 }
 
-// What makes deko3d_glsl.bin (lib/game_shaders.js): the translator, and DXC, SPIRV-Cross and Python on up to four workers.
-async function shaderTools() {
+// Starts up to four workers of one file. Returns { pool, count, stop }.
+async function startWorkers(file) {
   const count = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1));
   const started = [];
   const stop = () => started.forEach((w) => w.terminate());
   try {
     const workers = await Promise.all(Array.from({ length: count }, () => new Promise((resolve, reject) => {
-      const w = new Worker(new URL('./glsl_worker.js', import.meta.url), { type: 'module' });
+      const w = new Worker(new URL(file, import.meta.url), { type: 'module' });
       started.push(w);
-      w.onerror = (e) => reject(new Error(`glsl_worker.js: ${e.message || 'could not start'}`));
+      w.onerror = (e) => reject(new Error(`${file}: ${e.message || 'could not start'}`));
       w.addEventListener('message', () => resolve({
         post: (m, transfer) => w.postMessage(m, transfer),
         onMessage: (cb) => w.addEventListener('message', ({ data }) => cb(data)),
       }), { once: true });
     })));
+    return { pool: workerPool(workers), count, stop };
+  } catch (error) {
+    stop();
+    throw error;
+  }
+}
+
+// What makes deko3d_glsl.bin (lib/game_shaders.js): the translator, and DXC, SPIRV-Cross and Python on the workers.
+async function shaderTools() {
+  const { pool, stop } = await startWorkers('./glsl_worker.js');
+  try {
     return {
       translator: await createRenutHlslModule(quiet()),
       shaderCommon: await fetchBytes('./py/shader_common.h'),
-      glsl: glslMaker(workerPool(workers)),
+      glsl: glslMaker(pool),
       stop,
     };
   } catch (error) {
     stop();
     throw error;
   }
+}
+
+// What makes deko3d_shaders.bin (lib/variants.js): the console's shader compiler on the workers.
+async function switchCompiler() {
+  const { pool, count, stop } = await startWorkers('./uam_worker.js');
+  return { compile: uamCompile(pool), parallel: count, stop };
 }
 
 // The report of an edition without a build: the text goes back to the page, which saves it as a file.
@@ -143,9 +160,10 @@ self.onmessage = async ({ data }) => {
         : t('notSupportedYet', { hash: xexHash }));
     }
     log(t('downloadingBuild', { edition: editionName(build.edition) }));
-    const [nro, toml] = await Promise.all([
+    const [nro, toml, variants] = await Promise.all([
       fetchBytes(programPath(build)),
       fetchBytes('./release/nfsmw.toml'),
+      fetchBytes('./release/variants.txt').then((bytes) => new TextDecoder().decode(bytes)),
     ]);
     const nroHash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', nro))]
       .map((b) => b.toString(16).padStart(2, '0'))
@@ -153,7 +171,7 @@ self.onmessage = async ({ data }) => {
     if (nroHash !== build.nro_sha256) {
       throw new Error(t('buildMismatch', { hash: nroHash }));
     }
-    const result = await createPackage(files, { manifest, nro, toml }, { lzx, shaderTools }, sink, log, progress,
+    const result = await createPackage(files, { manifest, nro, toml, variants }, { lzx, shaderTools, switchCompiler }, sink, log, progress,
       (size) => postMessage({ type: 'size', size }), { update: Boolean(data.update) });
     postMessage({ type: 'done', result });
   } catch (error) {
