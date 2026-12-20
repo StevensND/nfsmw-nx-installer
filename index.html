@@ -154,6 +154,12 @@
     .links svg { width: 30px; height: 30px; flex: none; fill: currentColor;
       filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .7)); }
     .links svg { color: #fff; }
+    /* with the steps in two columns, as wide as them: fewer lines, so it is seen whole under the links */
+    @media (min-width: 1100px) {
+      main { padding-bottom: 4px; }
+      main::after { content: none; }
+      .legal { width: 100%; max-width: none; margin-top: calc(var(--gap) * .7); font-size: clamp(11px, 1.25vh, 13px); line-height: 1.4; }
+    }
     @media (max-width: 600px) {
       main { padding-top: 64px; }  /* under the menu button */
       /* the eight icons in one row on a phone */

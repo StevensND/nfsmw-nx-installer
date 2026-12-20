@@ -92,7 +92,7 @@ let detectedView = null;
 // the frame that opened the last download
 let downloadFrame = null;
 
-// On a computer, the steps and the links down to the signature are seen at once: the page is scaled to the window, within
+// On a computer, the steps and what is under them (in one column, down to the signature) are seen at once: the page is scaled to the window, within
 // what reads well. Only while nothing is chosen, so the size does not change during the work. Phones just scroll.
 const blocks = document.querySelector('main');
 function fitToWindow() {
@@ -104,14 +104,15 @@ function fitToWindow() {
     return;
   }
   blocks.style.minHeight = '0';
+  const last = document.querySelector(window.innerWidth < 1100 ? '.signature' : '.legal');
   let zoom = 1;
   // measured again after scaling: a line may break at another word
   for (let pass = 0; pass < 3; pass++) {
-    const bottom = document.querySelector('.signature').getBoundingClientRect().bottom + window.scrollY;
+    const bottom = last.getBoundingClientRect().bottom + window.scrollY;
     if (pass && bottom <= window.innerHeight) {
       break;
     }
-    zoom = Math.max(0.94, Math.min(1, (zoom * (window.innerHeight - 12)) / bottom));
+    zoom = Math.max(0.9, Math.min(1, (zoom * (window.innerHeight - 12)) / bottom));
     blocks.style.zoom = String(zoom);
   }
   blocks.style.minHeight = '';
