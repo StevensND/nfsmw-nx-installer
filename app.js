@@ -1,5 +1,7 @@
 import { listIsoFiles } from './lib/iso.js';
 import { identifyGame, lzxStep, programPath } from './lib/installer.js';
+import { prepareLsfg } from './lib/lsfg.js';
+import { ZipWriter } from './lib/zip.js';
 import { render as renderMusic, startMusic } from './music.js';
 import { describeLanguage, FLAGS } from './lib/flags.js';
 import { LANGUAGES, editionName, formatSize, getLanguage, languageName, preferredLanguage, setLanguage, t } from './lib/i18n.js';
@@ -53,10 +55,10 @@ window.addEventListener('load', placeMenuButton);
 new ResizeObserver(placeMenuButton).observe(main);
 placeMenuButton();
 
-// The menu's pages take the place of the three steps; a step's address (#step1) brings them back. The steps only hide,
+// The menu's pages take the place of the steps; a step's address (#step1) brings them back. The steps only hide,
 // so a package being made goes on.
 startMusic();
-const steps = ['step1', 'step2', 'step3'].map((id) => document.getElementById(id));
+const steps = ['step1', 'step2', 'step3', 'step4'].map((id) => document.getElementById(id));
 const pages = [...document.querySelectorAll('main > section.page')];
 function showPage() {
   const hash = location.hash;
@@ -73,7 +75,6 @@ function showPage() {
 }
 window.addEventListener('hashchange', () => {
   showPage();
-  fitToWindow();
 });
 for (const button of document.querySelectorAll('.back-to-steps')) {
   button.addEventListener('click', () => { location.hash = '#step1'; });
@@ -89,50 +90,33 @@ let chosenView = null;
 let detectedView = null;
 // the frame that opened the last download
 let downloadFrame = null;
-const page = document.querySelector('main');
-let zoom = 1;
 
-// The whole page fits in the window: when it is taller than the screen, it is scaled down evenly (never below
-// 72 %, to keep the text readable). Recomputed when the window or the content changes size. Phones just scroll.
-function setZoom(value) {
-  zoom = value;
-  page.style.zoom = zoom === 1 ? '' : String(zoom);
-}
-
+// On a computer, the steps and the links down to the signature are seen at once: the page is scaled to the window, within
+// what reads well. Only while nothing is chosen, so the size does not change during the work. Phones just scroll.
+const blocks = document.querySelector('main');
 function fitToWindow() {
-  // a page of the menu keeps the steps' size and scrolls when it is longer, so the width does not jump between them
-  if (pages.some((p) => !p.hidden)) {
+  if (source || steps[0].hidden || logBox.childElementCount) {
     return;
   }
+  blocks.style.zoom = '';
   if (window.innerWidth < 700) {
-    if (zoom !== 1) {
-      setZoom(1);
-    }
     return;
   }
-  // measured again after scaling, up to three times: borders stay 1px wide, so the page does not shrink exactly
+  blocks.style.minHeight = '0';
+  let zoom = 1;
+  // measured again after scaling: a line may break at another word
   for (let pass = 0; pass < 3; pass++) {
-    // the height the blocks need, without the free space that is spread between them
-    page.style.minHeight = '0';
-    const height = page.getBoundingClientRect().height;
-    page.style.minHeight = '';
-    const room = window.innerHeight - 2;
-    const wanted = Math.max(0.72, Math.min(1, (zoom * room) / height));
-    // shrink as soon as it does not fit; grow back to full size, or by a visible step, so it does not flicker
-    const grow = wanted === 1 ? zoom < 1 : wanted - zoom > 0.005;
-    if (height > room ? wanted >= zoom : !grow) {
-      return;
+    const bottom = document.querySelector('.signature').getBoundingClientRect().bottom + window.scrollY;
+    if (pass && bottom <= window.innerHeight) {
+      break;
     }
-    setZoom(wanted);
+    zoom = Math.max(0.76, Math.min(1, (zoom * (window.innerHeight - 12)) / bottom));
+    blocks.style.zoom = String(zoom);
   }
-}
-const resized = new ResizeObserver(fitToWindow);
-resized.observe(page);
-// the page itself keeps the height of the window while the blocks fit: watch them to see a message or the log grow
-for (const block of page.children) {
-  resized.observe(block);
+  blocks.style.minHeight = '';
 }
 window.addEventListener('resize', fitToWindow);
+window.addEventListener('hashchange', fitToWindow);
 document.fonts.ready.then(fitToWindow);
 
 function log(text, error = false) {
@@ -143,7 +127,6 @@ function log(text, error = false) {
   }
   logBox.appendChild(line);
   logBox.scrollTop = logBox.scrollHeight;
-  fitToWindow();
 }
 
 function renderChosen() {
@@ -210,6 +193,47 @@ function renderDetected() {
   }
 }
 
+// Step 4: the shaders of the optional frame generation, made here from the player's Lossless.dll (lib/lsfg.js) and saved
+// in a zip of their own. The game looks for them in its folder, lsfg/Cache/<Mode>. The file stays on the computer.
+const dllInput = document.getElementById('dll');
+const lsfgState = document.getElementById('lsfgState');
+let lsfgView = null;
+function renderLsfg(view = lsfgView) {
+  lsfgView = view;
+  lsfgState.textContent = view ? t(view.key, view) : '';
+  lsfgState.className = `chosen ${view?.kind || ''}`;
+  document.getElementById('lsfgChoose').classList.toggle('off', dllInput.disabled);
+}
+dllInput.addEventListener('change', async () => {
+  const file = dllInput.files[0];
+  if (!file || dllInput.disabled) {
+    return;
+  }
+  dllInput.disabled = true;
+  let view;
+  try {
+    const shaders = await prepareLsfg(file, (mode) => {
+      renderLsfg({ key: 'lsfgMaking', step: mode === 'performance' ? 1 : 2 });
+    });
+    const parts = [];
+    const zip = new ZipWriter({ write: async (bytes) => { parts.push(bytes); }, close: async () => {} });
+    for (const shader of shaders) {
+      await zip.addBytes(`nfsmw-nx/${shader.path}`, shader.data);
+    }
+    await zip.finish();
+    saveBlob('nfsmw-nx-lsfg.zip', new Blob(parts, { type: 'application/zip' }));
+    view = { key: 'lsfgDone', kind: 'good' };
+  } catch (error) {
+    view = error.message === 'notDll'
+      ? { key: 'lsfgNotDll', kind: 'bad', name: file.name }
+      : { key: 'lsfgFailed', kind: 'bad', name: file.name, message: error.message };
+  }
+  // the same file can be chosen again
+  dllInput.value = '';
+  dllInput.disabled = false;
+  renderLsfg(view);
+});
+
 function applyLanguage(code) {
   setLanguage(code);
   document.documentElement.lang = getLanguage();
@@ -233,6 +257,7 @@ function applyLanguage(code) {
   }
   renderChosen();
   renderDetected();
+  renderLsfg();
   fitToWindow();
 }
 
@@ -306,7 +331,6 @@ async function identify(files) {
     detectedView = { kind: 'notComplete', code: error.code, message: error.message };
   }
   renderDetected();
-  fitToWindow();
 }
 
 document.getElementById('iso').addEventListener('change', async (event) => {
@@ -409,7 +433,6 @@ async function makePackage(onlyUpdate) {
   bar.hidden = false;
   bar.value = 0;
   logBox.textContent = '';
-  fitToWindow();
   const started = Date.now();
   const channel = new MessageChannel();
   const keepAlive = setInterval(() => controller.postMessage({ type: 'ping' }), 10000);
@@ -456,7 +479,11 @@ async function makePackage(onlyUpdate) {
 
 // A small text file made in the page: a link to it opens as a normal download (it never reaches the network).
 function saveText(filename, text) {
-  const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+  saveBlob(filename, new Blob([text], { type: 'text/plain' }));
+}
+
+function saveBlob(filename, blob) {
+  const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
   link.download = filename;
