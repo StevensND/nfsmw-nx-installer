@@ -28,7 +28,7 @@
         url(background.webp) 62% center / cover no-repeat, var(--bg); }
     /* the blocks (title, the steps, credits) spread over the height of the window, up to 1080px: whatever the
        content does not need goes between them, and a message or the log takes it back instead of scrolling */
-    main { width: 100%; max-width: 1400px; min-height: min(100vh, 1080px); margin: 0 auto; padding: var(--edge) 16px;
+    main { width: 100%; max-width: 1180px; min-height: min(100vh, 1080px); margin: 0 auto; padding: var(--edge) 16px;
       display: flex; flex-direction: column; justify-content: space-between; gap: var(--gap); }
     main > section { width: 100%; max-width: 960px; margin-inline: auto; }
     /* the steps: in two columns on a computer, so the text does not have to be small to be seen at once */
@@ -37,7 +37,9 @@
     .column, .column > section { min-width: 0; }
     @media (min-width: 1100px) {
       .steps { grid-template-columns: 1fr 1fr; max-width: none; }
-      main { font-size: clamp(16px, 1.85vh, 19px); }
+      main { font-size: clamp(14px, 1.53vh, 16px); }
+      main h1 { font-size: clamp(1.8rem, 4.2vh, 2.8rem); }
+      main p.lead { font-size: 1.05em; }
     }
     /* an empty last block: it takes its share of the free space under the credits, so the artwork shows below them */
     main::after { content: ""; }
