@@ -15,6 +15,7 @@ const PAGE_FILES = [
   'music.js',
   'lib/link.js',
   'lib/lsfg.js',
+  'lib/lsfg_dxbc.js',
   'lib/folder.js',
   'lib/mega_changes.js',
   'lib/mega_keys.js',
