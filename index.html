@@ -78,6 +78,7 @@
     #step1 .hint, #step4 .hint { font-size: 1em; }
     #step4 .hint { color: var(--text); margin: 0 0 calc(var(--pad) * .5); }
     #step4 .button.off { opacity: .5; pointer-events: none; }
+    #step4 ol { margin-top: calc(var(--pad) * .5); }
     #lsfgState { word-break: normal; }
     #lsfgState:empty { display: none; }
     #lsfgState.good { color: #7fd48a; }
@@ -299,6 +300,11 @@
     <label class="button" for="dll" id="lsfgChoose" data-i18n="lsfgChoose">Choose Lossless.dll</label>
     <input id="dll" type="file" accept=".dll">
     <div class="chosen" id="lsfgState" role="status"></div>
+    <ol>
+      <li data-i18n-html="lsfgExtract"></li>
+      <li data-i18n-html="lsfgCheck"></li>
+      <li data-i18n-html="lsfgTurnOn"></li>
+    </ol>
   </section>
 
   <!-- the menu's pages: each takes the place of the steps (lib/pages.js has their texts) -->
