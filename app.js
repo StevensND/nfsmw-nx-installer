@@ -420,7 +420,7 @@ function setButtons(enabled) {
   update.disabled = !enabled;
 }
 
-// update: only the program, its settings and the shaders, for a folder that is already on the SD card.
+// update: only the program and the shaders, for a folder that is already on the SD card.
 async function makePackage(onlyUpdate) {
   if (!source) {
     return;
