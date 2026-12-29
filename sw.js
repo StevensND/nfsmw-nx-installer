@@ -70,6 +70,8 @@ const PAGE_FILES = [
   'py/shader_common.h',
   'py/skinonce_shaders.txt',
   'py/twinsel_shaders.txt',
+  'py/maskgate_shaders.txt',
+  'py/min_gprs_shaders.txt',
   'vendor/pyodide/numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl',
   'vendor/pyodide/package.json',
   'vendor/pyodide/pyodide-lock.json',
